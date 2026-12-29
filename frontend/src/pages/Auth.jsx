@@ -26,6 +26,7 @@ import { login, register as registerUser, clearError } from '../store/slices/aut
 import { showSnackbar } from '../store/slices/uiSlice';
 import LoadingSpinner from '../components/common/LoadingSpinner';
 import authBg from '../assets/auth_bg.png';
+import registerBg from '../assets/register_bg.jpg';
 
 const Auth = () => {
   const dispatch = useDispatch();
@@ -111,7 +112,8 @@ const Auth = () => {
       <div className="auth-main-card">
         {/* Left Side: Side Panel */}
         <div className="auth-side-panel">
-          <img src={authBg} alt="EV Concept" />
+          <img src={authBg} alt="Electric vehicle charging station at night" className={isLogin ? 'active' : ''} />
+          <img src={registerBg} alt="Electric sedan at sunrise" className={!isLogin ? 'active' : ''} />
           <div className="auth-side-panel-content">
             <Box sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>
               <ElectricCar sx={{ fontSize: 45, color: '#4CAF50', mr: 1 }} />
@@ -119,10 +121,10 @@ const Auth = () => {
                 DiscussEV
               </Typography>
             </Box>
-            <Typography variant="h5" sx={{ mb: 2, fontWeight: 500, opacity: 0.9 }}>
+            <Typography variant="h5" sx={{ mb: 2, fontWeight: 500, opacity: 0.95 }}>
               {isLogin ? "Welcome back to the future." : "Join the EV revolution."}
             </Typography>
-            <Typography variant="body1" sx={{ maxWidth: '400px', opacity: 0.7, lineHeight: 1.6 }}>
+            <Typography variant="body1" sx={{ maxWidth: '400px', opacity: 0.85, lineHeight: 1.6 }}>
               {isLogin 
                 ? "Sign in to access your dashboard, connect with fellow EV owners, and stay updated on the latest trends."
                 : "Create an account to share your journey, get expert advice, and be part of the most vibrant EV community."}
