@@ -22,8 +22,8 @@ const ConfirmDialog = ({
     <Dialog
       open={open}
       onClose={isPending ? undefined : onCancel}
-      PaperProps={{
-        sx: { borderRadius: 3, p: 1, minWidth: { xs: 300, sm: 400 } }
+      slotProps={{
+        paper: { sx: { borderRadius: 3, p: 1, minWidth: { xs: 300, sm: 400 } } }
       }}
     >
       <DialogTitle sx={{ fontWeight: 'bold' }}>{title}</DialogTitle>

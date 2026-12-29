@@ -139,8 +139,8 @@ const EditPostDialog = () => {
       onClose={handleClose} 
       fullWidth 
       maxWidth="md"
-      PaperProps={{
-        sx: { borderRadius: 3, p: 1 }
+      slotProps={{
+        paper: { sx: { borderRadius: 3, p: 1 } }
       }}
     >
       <DialogTitle sx={{ m: 0, p: 2, pb: 1, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>

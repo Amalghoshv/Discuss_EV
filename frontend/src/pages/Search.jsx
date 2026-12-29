@@ -133,7 +133,7 @@ const Search = () => {
           ) : users.length > 0 ? (
             <Grid container spacing={3}>
               {users.map((u) => (
-                <Grid item xs={12} sm={6} md={4} key={u.id}>
+                <Grid size={{ xs: 12, sm: 6, md: 4 }} key={u.id}>
                   <Paper
                     className="premium-card"
                     sx={{ p: 3, borderRadius: 4, display: 'flex', alignItems: 'center', gap: 2 }}

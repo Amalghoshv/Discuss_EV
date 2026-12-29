@@ -489,13 +489,15 @@ const AdminDashboard = () => {
       <Dialog
         open={dialogOpen}
         onClose={() => setDialogOpen(false)}
-        PaperProps={{
-          elevation: 0,
-          sx: {
-            borderRadius: '16px',
-            border: '1px solid rgba(239,83,80,0.2)',
-            boxShadow: '0 20px 60px rgba(0,0,0,0.2)',
-            minWidth: 340,
+        slotProps={{
+          paper: {
+            elevation: 0,
+            sx: {
+              borderRadius: '16px',
+              border: '1px solid rgba(239,83,80,0.2)',
+              boxShadow: '0 20px 60px rgba(0,0,0,0.2)',
+              minWidth: 340,
+            },
           },
         }}
       >

@@ -5,7 +5,7 @@ import {
 } from '@mui/material';
 import {
   Close, AddPhotoAlternate, Send, ElectricCar,
-  HelpOutline, Article, Forum, NewReleases, RateReview, ChargingStation,
+  HelpOutlined, Article, Forum, NewReleases, RateReview, ChargingStation,
   Build, MemoryOutlined, PolicyOutlined,
 } from '@mui/icons-material';
 import { useForm, Controller } from 'react-hook-form';
@@ -36,7 +36,7 @@ const fieldSx = (isLight) => ({
 /* ── post type config ── */
 const postTypes = [
   { value: 'discussion', label: 'Discussion', icon: <Forum sx={{ fontSize: 15 }} />, color: GL },
-  { value: 'question', label: 'Question', icon: <HelpOutline sx={{ fontSize: 15 }} />, color: '#1E88E5' },
+  { value: 'question', label: 'Question', icon: <HelpOutlined sx={{ fontSize: 15 }} />, color: '#1E88E5' },
   { value: 'article', label: 'Article', icon: <Article sx={{ fontSize: 15 }} />, color: '#8E24AA' },
   { value: 'news', label: 'News', icon: <NewReleases sx={{ fontSize: 15 }} />, color: '#E53935' },
   { value: 'review', label: 'Review', icon: <RateReview sx={{ fontSize: 15 }} />, color: '#FF8F00' },
@@ -51,7 +51,7 @@ const categories = [
   { value: 'news', label: 'News', icon: <NewReleases sx={{ fontSize: 14 }} /> },
   { value: 'policy', label: 'Policy', icon: <PolicyOutlined sx={{ fontSize: 14 }} /> },
   { value: 'reviews', label: 'Reviews', icon: <RateReview sx={{ fontSize: 14 }} /> },
-  { value: 'troubleshooting', label: 'Troubleshooting', icon: <HelpOutline sx={{ fontSize: 14 }} /> },
+  { value: 'troubleshooting', label: 'Troubleshooting', icon: <HelpOutlined sx={{ fontSize: 14 }} /> },
 ];
 
 const commonTags = [
@@ -123,16 +123,18 @@ const CreatePostDialog = () => {
       onClose={handleClose}
       fullWidth
       maxWidth="md"
-      PaperProps={{
-        elevation: 0,
-        sx: {
-          borderRadius: '18px',
-          border: `1px solid ${border}`,
-          bgcolor: isLight ? '#fff' : '#0F1E12',
-          boxShadow: isLight
-            ? '0 24px 60px rgba(0,0,0,0.14)'
-            : '0 24px 60px rgba(0,0,0,0.6)',
-          overflow: 'hidden',
+      slotProps={{
+        paper: {
+          elevation: 0,
+          sx: {
+            borderRadius: '18px',
+            border: `1px solid ${border}`,
+            bgcolor: isLight ? '#fff' : '#0F1E12',
+            boxShadow: isLight
+              ? '0 24px 60px rgba(0,0,0,0.14)'
+              : '0 24px 60px rgba(0,0,0,0.6)',
+            overflow: 'hidden',
+          },
         },
       }}
     >
@@ -268,7 +270,7 @@ const CreatePostDialog = () => {
                   })}
                   error={!!errors.title}
                   helperText={errors.title?.message || `${titleVal.length}/200`}
-                  FormHelperTextProps={{ sx: { textAlign: errors.title ? 'left' : 'right', fontSize: '0.68rem' } }}
+                  slotProps={{ formHelperText: { sx: { textAlign: errors.title ? 'left' : 'right', fontSize: '0.68rem' } } }}
                   sx={fieldSx(isLight)}
                 />
               </Box>
@@ -289,7 +291,7 @@ const CreatePostDialog = () => {
                 })}
                 error={!!errors.content}
                 helperText={errors.content?.message || `${contentVal.length}/10,000`}
-                FormHelperTextProps={{ sx: { textAlign: errors.content ? 'left' : 'right', fontSize: '0.68rem' } }}
+                slotProps={{ formHelperText: { sx: { textAlign: errors.content ? 'left' : 'right', fontSize: '0.68rem' } } }}
                 sx={fieldSx(isLight)}
               />
             </Box>
@@ -379,7 +381,7 @@ const CreatePostDialog = () => {
                     size="small"
                     placeholder={tags.length === 0 ? 'Add tags to help others find your post…' : ''}
                     helperText="Press Enter to add a custom tag"
-                    FormHelperTextProps={{ sx: { fontSize: '0.68rem', ml: 0.5 } }}
+                    slotProps={{ formHelperText: { sx: { fontSize: '0.68rem', ml: 0.5 } } }}
                     sx={fieldSx(isLight)}
                   />
                 )}

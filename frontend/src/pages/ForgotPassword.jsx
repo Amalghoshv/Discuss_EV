@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Container, Paper, Typography, TextField, Button, Box, Alert } from '@mui/material';
-import { MailOutline } from '@mui/icons-material';
+import { MailOutlined } from '@mui/icons-material';
 import { Link } from 'react-router-dom';
 import { forgotPassword } from '../store/slices/authSlice';
 
@@ -30,7 +30,7 @@ const ForgotPassword = () => {
         <Container maxWidth="sm" sx={{ py: 12 }} className="animate-in">
             <Paper className="glass-panel" sx={{ p: { xs: 4, md: 6 }, borderRadius: 4, textAlign: 'center' }}>
                 <Box sx={{ mb: 4, display: 'inline-flex', p: 2, borderRadius: '50%', bgcolor: 'primary.main', color: 'primary.contrastText' }}>
-                    <MailOutline fontSize="large" />
+                    <MailOutlined fontSize="large" />
                 </Box>
                 
                 <Typography variant="h4" sx={{ fontWeight: 800, mb: 2 }}>

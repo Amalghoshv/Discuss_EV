@@ -148,22 +148,24 @@ const Auth = () => {
                   fullWidth label="Email Address" margin="normal"
                   {...loginRegister('email', { required: 'Email is required' })}
                   error={!!loginErrors.email} helperText={loginErrors.email?.message}
-                  InputProps={{ startAdornment: (<InputAdornment position="start"><Email color="action" /></InputAdornment>) }}
+                  slotProps={{ input: { startAdornment: (<InputAdornment position="start"><Email color="action" /></InputAdornment>) } }}
                 />
                 <TextField
                   fullWidth label="Password" margin="normal"
                   type={showPassword ? 'text' : 'password'}
                   {...loginRegister('password', { required: 'Password is required' })}
                   error={!!loginErrors.password} helperText={loginErrors.password?.message}
-                  InputProps={{
-                    startAdornment: (<InputAdornment position="start"><Lock color="action" /></InputAdornment>),
-                    endAdornment: (
-                      <InputAdornment position="end">
-                        <IconButton onClick={() => setShowPassword(!showPassword)} edge="end">
-                          {showPassword ? <VisibilityOff /> : <Visibility />}
-                        </IconButton>
-                      </InputAdornment>
-                    )
+                  slotProps={{
+                    input: {
+                      startAdornment: (<InputAdornment position="start"><Lock color="action" /></InputAdornment>),
+                      endAdornment: (
+                        <InputAdornment position="end">
+                          <IconButton onClick={() => setShowPassword(!showPassword)} edge="end">
+                            {showPassword ? <VisibilityOff /> : <Visibility />}
+                          </IconButton>
+                        </InputAdornment>
+                      ),
+                    },
                   }}
                 />
                 <Button 

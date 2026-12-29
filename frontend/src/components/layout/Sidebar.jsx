@@ -171,7 +171,7 @@ const Sidebar = () => {
                 <ListItemIcon>
                   <SecurityIcon color="error" />
                 </ListItemIcon>
-                <ListItemText primary="Admin Panel" primaryTypographyProps={{ color: 'error', fontWeight: 'bold' }} />
+                <ListItemText primary="Admin Panel" slotProps={{ primary: { color: 'error', fontWeight: 'bold' } }} />
               </ListItemButton>
             </ListItem>
             <ListItem disablePadding>
@@ -179,7 +179,7 @@ const Sidebar = () => {
                 <ListItemIcon>
                   <AnalyticsIcon color="primary" />
                 </ListItemIcon>
-                <ListItemText primary="Analytics Dashboard" primaryTypographyProps={{ color: 'primary', fontWeight: 'bold' }} />
+                <ListItemText primary="Analytics Dashboard" slotProps={{ primary: { color: 'primary', fontWeight: 'bold' } }} />
               </ListItemButton>
             </ListItem>
           </>

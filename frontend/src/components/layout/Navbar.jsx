@@ -95,20 +95,22 @@ const NotifPopover = ({ anchorEl, onClose, notifications, unreadCount, onMarkAll
       onClose={onClose}
       transformOrigin={{ horizontal: 'right', vertical: 'top' }}
       anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
-      PaperProps={{
-        elevation: 0,
-        sx: {
-          borderRadius: '14px',
-          mt: 1.5,
-          width: 340,
-          maxHeight: 480,
-          border: `1px solid ${border}`,
-          boxShadow: isLight
-            ? '0 8px 32px rgba(0,0,0,0.12)'
-            : '0 8px 32px rgba(0,0,0,0.5)',
-          overflow: 'hidden',
-          display: 'flex',
-          flexDirection: 'column',
+      slotProps={{
+        paper: {
+          elevation: 0,
+          sx: {
+            borderRadius: '14px',
+            mt: 1.5,
+            width: 340,
+            maxHeight: 480,
+            border: `1px solid ${border}`,
+            boxShadow: isLight
+              ? '0 8px 32px rgba(0,0,0,0.12)'
+              : '0 8px 32px rgba(0,0,0,0.5)',
+            overflow: 'hidden',
+            display: 'flex',
+            flexDirection: 'column',
+          },
         },
       }}
     >
@@ -458,13 +460,15 @@ const Navbar = () => {
                 onClose={() => setAnchorEl(null)}
                 transformOrigin={{ horizontal: 'right', vertical: 'top' }}
                 anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
-                PaperProps={{
-                  elevation: 0,
-                  sx: {
-                    borderRadius: '14px', mt: 1.5, minWidth: 210,
-                    border: `1px solid ${isLight ? '#DDE8DD' : 'rgba(255,255,255,0.07)'}`,
-                    boxShadow: isLight ? '0 8px 32px rgba(0,0,0,0.12)' : '0 8px 32px rgba(0,0,0,0.5)',
-                    overflow: 'hidden',
+                slotProps={{
+                  paper: {
+                    elevation: 0,
+                    sx: {
+                      borderRadius: '14px', mt: 1.5, minWidth: 210,
+                      border: `1px solid ${isLight ? '#DDE8DD' : 'rgba(255,255,255,0.07)'}`,
+                      boxShadow: isLight ? '0 8px 32px rgba(0,0,0,0.12)' : '0 8px 32px rgba(0,0,0,0.5)',
+                      overflow: 'hidden',
+                    },
                   },
                 }}
               >
