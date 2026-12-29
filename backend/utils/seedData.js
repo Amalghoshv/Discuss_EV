@@ -24,7 +24,7 @@ const seedData = async () => {
         firstName: 'Tesla',
         lastName: 'Expert',
         bio: 'Everything Tesla! Tips, tricks, and the latest firmware updates.',
-        avatar: 'https://images.unsplash.com/photo-1617788138017-80ad42243c5d?q=80&w=200&h=200&auto=format&fit=crop'
+        avatar: 'https://images.unsplash.com/photo-1560958089-b8a1929cea89?q=80&w=200&h=200&auto=format&fit=crop'
       },
       {
         username: 'ev_trends',
